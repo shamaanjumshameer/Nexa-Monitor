@@ -1,0 +1,193 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    background: #050814;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 36px 15px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 3px solid #00f2fe;
+    box-shadow: 0 6px 24px rgba(0, 242, 254, 0.2);
+}
+
+header h1 {
+    color: #00f2fe;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 960px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.sensor-card,
+.status-card {
+    background: #0f172a;
+    padding: 36px 22px;
+    border-radius: 18px;
+    text-align: center;
+    border: 2px solid #2563eb;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sensor-card:hover,
+.status-card:hover {
+    transform: translateY(-4px);
+    border-color: #00f2fe;
+    box-shadow: 0 12px 30px rgba(0, 242, 254, 0.25);
+}
+
+.sensor-card h2,
+.status-card h2 {
+    color: #e2e8f0;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+.sensor-card p {
+    font-size: 42px;
+    font-weight: 800;
+    color: #00f2fe;
+    text-shadow: 0 0 14px rgba(0, 242, 254, 0.35);
+}
+
+#temperature {
+    color: #ff5e3a;
+    text-shadow: 0 0 14px rgba(255, 94, 58, 0.35);
+}
+
+#humidity {
+    color: #00d2ff;
+    text-shadow: 0 0 14px rgba(0, 210, 255, 0.35);
+}
+
+#adc {
+    color: #c084fc;
+    text-shadow: 0 0 14px rgba(192, 132, 252, 0.35);
+}
+
+#voltage {
+    color: #facc15;
+    text-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+}
+
+#current {
+    color: #34d399;
+    text-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+}
+
+.sub-reading {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #94a3b8 !important;
+    margin-top: 8px;
+    text-shadow: none !important;
+}
+
+.status-card p {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.normal {
+    color: #ffffff;
+    background: #16a34a;
+    border: 2px solid #4ade80;
+    box-shadow: 0 0 22px rgba(34, 197, 94, 0.7);
+}
+
+.warning {
+    color: #000000;
+    background: #facc15;
+    border: 2px solid #fef08a;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.7);
+}
+
+.danger {
+    color: #ffffff;
+    background: #dc2626;
+    border: 2px solid #f87171;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.8);
+}
+
+.chart-card {
+    grid-column: 1 / -1;
+    background: #0f172a;
+    padding: 30px 24px;
+    border-radius: 18px;
+    border: 2px solid #2563eb;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.chart-card h2 {
+    color: #e2e8f0;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 28px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        margin: 25px auto;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .sensor-card p {
+        font-size: 36px;
+    }
+}

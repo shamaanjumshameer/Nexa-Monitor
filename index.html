@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa Monitor — Smart Machine Condition Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>NEXA MONITOR</h1>
+        <p>Real-Time Smart Mesh &amp; Industrial Load Monitoring System</p>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="sensor-card">
+            <h2>Temperature</h2>
+            <p id="temperature">-- °C</p>
+        </section>
+
+        <section class="sensor-card">
+            <h2>Humidity</h2>
+            <p id="humidity">-- %</p>
+        </section>
+
+        <section class="sensor-card">
+            <h2>Load Current Sensor</h2>
+            <p id="current">-- A</p>
+            <p class="sub-reading">ACS712 ADC: <span id="adc">--</span></p>
+            <p class="sub-reading">Sensor Voltage: <span id="voltage">-- V</span></p>
+        </section>
+
+        <section class="status-card">
+            <h2>Machine Condition</h2>
+            <p id="status" class="normal">MONITORING</p>
+        </section>
+
+        <section class="chart-card">
+            <h2>Live Voltage &amp; Current Trend</h2>
+            <div class="chart-container">
+                <canvas id="powerChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nexa Monitor | ESP32 Real-Time System</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
